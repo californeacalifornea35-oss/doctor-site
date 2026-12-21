@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care Rx • Dr. Abdullah</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #070b14;
+            --card: rgba(16, 23, 40, 0.85);
+            --gold: #e6c278;
+            --gold-border: rgba(230, 194, 120, 0.3);
+            --teal: #38bdf8;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, #131d36 0%, var(--bg) 65%);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px;
+        }
+
+        .rx-sheet {
+            width: 100%;
+            max-width: 650px;
+            background: var(--card);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--gold-border);
+            border-radius: 26px;
+            padding: 36px 32px;
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+        }
+
+        .rx-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+            gap: 12px;
+        }
+
+        .rx-symbol {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .rx-title-block h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .rx-title-block p {
+            color: var(--gold);
+            font-size: 0.85rem;
+            letter-spacing: 0.8px;
+        }
+
+        .rx-badge {
+            background: rgba(230, 194, 120, 0.1);
+            border: 1px solid var(--gold-border);
+            color: var(--gold);
+            font-size: 0.72rem;
+            padding: 5px 12px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            white-space: nowrap;
+        }
+
+        .intro-note {
+            color: #cbd5e1;
+            font-size: 0.96rem;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            font-weight: 300;
+        }
+
+        .section-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            color: var(--muted);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .mood-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .mood-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: var(--text);
+            padding: 13px 12px;
+            border-radius: 14px;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        .mood-btn:hover, .mood-btn.active {
+            background: rgba(230, 194, 120, 0.15);
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .rx-output {
+            background: rgba(7, 11, 20, 0.78);
+            border-left: 3px solid var(--gold);
+            border-radius: 14px;
+            padding: 20px 22px;
+            margin-bottom: 26px;
+            min-height: 122px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .rx-output h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .rx-output p {
+            color: #e2e8f0;
+            font-size: 0.94rem;
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+        }
+
+        .check-item:hover {
+            border-color: var(--gold-border);
+        }
+
+        .check-item.done {
+            border-color: rgba(56, 189, 248, 0.45);
+            background: rgba(56, 189, 248, 0.07);
+            color: #bae6fd;
+        }
+
+        .box-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 6px;
+            border: 1.5px solid var(--gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: #070b14;
+            flex-shrink: 0;
+        }
+
+        .check-item.done .box-dot {
+            background: var(--gold);
+        }
+
+        .rx-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 18px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .rx-footer strong {
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        @media (max-width: 560px) {
+            .mood-buttons {
+                grid-template-columns: 1fr;
+            }
+            .rx-sheet {
+                padding: 26px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="rx-sheet">
+        <div class="rx-top">
+            <div style="display: flex; gap: 14px; align-items: center;">
+                <div class="rx-symbol">℞</div>
+                <div class="rx-title-block">
+                    <h1>Dr. Abdullah</h1>
+                    <p>6th Year General Medicine • HMU</p>
+                </div>
+            </div>
+            <div class="rx-badge">Personal Care Rx</div>
+        </div>
+
+        <p class="intro-note">
+            Just as you always care for my health and well-being, I care for yours in every way—stay warm, don’t get sick, sleep early when it’s time to rest, keep a sharp focus, study well, and shine at the very top of your class.
+        </p>
+
+        <span class="section-label">Choose your moment or time of day:</span>
+        <div class="mood-buttons">
+            <button class="mood-btn active" onclick="setRx('shift', this)">🩺 After Hospital Shift</button>
+            <button class="mood-btn" onclick="setRx('study', this)">📚 Study & Focus Time</button>
+            <button class="mood-btn" onclick="setRx('cold', this)">❄️ Cold & Needing Warmth</button>
+            <button class="mood-btn" onclick="setRx('sleep', this)">🌙 Bedtime & Early Sleep</button>
+        </div>
+
+        <div class="rx-output" id="rxOutput">
+            <h3>Note: Care for Yourself & Stay Well</h3>
+            <p>Take care of yourself in every way after long hospital hours. Wrap up warmly so you don’t catch a cold or get sick, and give yourself proper rest.</p>
+        </div>
+
+        <span class="section-label">Gentle Reminders for You (Tap to check):</span>
+        <div class="checklist">
+            <div class="check-item" onclick="toggleCheck(this)">
+                <span class="box-dot"></span>
+                <span>Take care of yourself in every way, stay warm, and don’t get sick</span>
+            </div>
+            <div class="check-item" onclick="toggleCheck(this)">
+                <span class="box-dot"></span>
+                <span>Sleep early at bedtime so you wake up with strong focus</span>
+            </div>
+            <div class="check-item" onclick="toggleCheck(this)">
+                <span class="box-dot"></span>
+                <span>Study well in every way and aim to finish at the very top</span>
+            </div>
+        </div>
+
+        <div class="rx-footer">
+            <span>Status: <strong>Wishing you first place & good health</strong></span>
+            <span>Prepared by: <strong>Yara</strong></span>
+        </div>
+    </div>
+
+    <script>
+        const prescriptions = {
+            shift: {
+                title: "Note: Care for Yourself & Stay Well",
+                text: "Take care of yourself in every way after long hospital hours. Wrap up warmly so you don’t catch a cold or get sick, and give yourself proper rest."
+            },
+            study: {
+                title: "Note: Sharp Focus & Finishing First",
+                text: "Study well and with clear focus—wishing you the strength to do your best in every way, earn top results, and finish first while still protecting your health."
+            },
+            cold: {
+                title: "Note: Warmth & Protection",
+                text: "Cover up warmly so you don’t feel the cold or get sick, and keep your health strong through every busy day."
+            },
+            sleep: {
+                title: "Note: Early Sleep & Calm Rest",
+                text: "It’s time to sleep early when your body needs rest—stay warm, unwind calmly, and wake up refreshed with sharp focus for tomorrow."
+            }
+        };
+
+        function setRx(key, btn) {
+            document.querySelectorAll(".mood-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            const box = document.getElementById("rxOutput");
+            box.innerHTML = `<h3>${prescriptions[key].title}</h3><p>${prescriptions[key].text}</p>`;
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle("done");
+            const dot = el.querySelector(".box-dot");
+            dot.textContent = el.classList.contains("done") ? "✓" : "";
+        }
+    </script>
+
+</body>
+</html>

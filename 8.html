@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMU | College of Medicine — Clinical Research Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f62fe;
+            --primary-dark: #0043ce;
+            --primary-soft: #eff6ff;
+            --accent: #00b4d8;
+            --teal: #0d9488;
+            --bg-main: #f8fafc;
+            --surface: #ffffff;
+            --dark-surface: #0b132b;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-light: rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background Glow */
+        .ambient-bg {
+            position: fixed;
+            top: -150px;
+            right: -150px;
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(15, 98, 254, 0.09) 0%, rgba(0, 180, 216, 0.03) 50%, transparent 75%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 16px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text-dark);
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            box-shadow: 0 4px 12px rgba(15, 98, 254, 0.25);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.94rem;
+            transition: color 0.25s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: radial-gradient(circle at 80% 20%, #e0f2fe 0%, #f0f9ff 35%, var(--bg-main) 75%);
+            padding: 105px 8% 95px;
+            text-align: center;
+            position: relative;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            border: 1px solid rgba(15, 98, 254, 0.18);
+            color: var(--primary);
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(15, 98, 254, 0.06);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 3.25rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            max-width: 820px;
+            margin: 0 auto 22px;
+            line-height: 1.16;
+            letter-spacing: -0.03em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.14rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 38px;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #0050e6);
+            color: white;
+            padding: 15px 32px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 12px 24px -6px rgba(15, 98, 254, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 30px -6px rgba(15, 98, 254, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text-dark);
+            padding: 15px 32px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Floating Stats Strip */
+        .stats-bar {
+            max-width: 1020px;
+            margin: -45px auto 75px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-radius: 22px;
+            padding: 34px 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 24px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            text-align: center;
+        }
+
+        .stat-item {
+            position: relative;
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto 90px;
+            padding: 0 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-tag {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.02rem;
+        }
+
+        /* Elevated Cards Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 36px;
+            border-radius: 22px;
+            border: 1px solid var(--border-light);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -15px rgba(15, 23, 42, 0.1);
+            border-color: rgba(15, 98, 254, 0.25);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .icon-box {
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+            color: var(--primary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.55rem;
+            margin-bottom: 22px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            line-height: 1.7;
+        }
+
+        /* Interactive Clinical Module */
+        .interactive-module {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 42px;
+            margin-top: 75px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.05);
+        }
+
+        .tabs-header {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 16px;
+        }
+
+        .tab-btn {
+            background: #f1f5f9;
+            color: var(--text-muted);
+            border: none;
+            padding: 11px 22px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.94rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 6px 16px rgba(15, 98, 254, 0.28);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeSlide 0.35s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h4 {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .tab-content p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .badge-list {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .med-badge {
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Dark Clinical Highlight Panel */
+        .protocol-panel {
+            background: linear-gradient(135deg, #0b132b 0%, #1c2541 100%);
+            color: white;
+            border-radius: 26px;
+            padding: 50px;
+            margin-top: 75px;
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 40px;
+            align-items: center;
+            box-shadow: 0 25px 50px -12px rgba(11, 19, 43, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .protocol-panel h3 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.25;
+        }
+
+        .protocol-panel p {
+            color: #cbd5e1;
+            margin-bottom: 26px;
+            font-size: 1.02rem;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(8px);
+            padding: 15px 20px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #f8fafc;
+            border-left: 4px solid var(--accent);
+            transition: transform 0.25s ease;
+        }
+
+        .checklist li:hover {
+            transform: translateX(6px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Sleek Research Form */
+        .form-wrapper {
+            background: var(--surface);
+            padding: 46px;
+            border-radius: 24px;
+            max-width: 650px;
+            margin: 80px auto 0;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.06);
+            border: 1px solid var(--border-light);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.96rem;
+            transition: all 0.25s ease;
+            background: #f8fafc;
+            color: var(--text-dark);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(15, 98, 254, 0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary), #0050e6);
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px -5px rgba(15, 98, 254, 0.35);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 25px -5px rgba(15, 98, 254, 0.45);
+        }
+
+        /* Modern Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #0f172a;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transform: translateY(120px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 2000;
+            border-left: 4px solid #10b981;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            border-top: 1px solid var(--border-light);
+            background: var(--surface);
+        }
+
+        footer strong {
+            color: var(--text-dark);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .protocol-panel {
+                grid-template-columns: 1fr;
+                padding: 32px 24px;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            nav a:not(.nav-cta) {
+                display: none;
+            }
+            .form-wrapper, .interactive-module {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span class="logo-badge">HMU</span>
+            <span>College of Medicine</span>
+        </div>
+        <nav>
+            <a href="#pillars">Pillars</a>
+            <a href="#framework">Clinical Framework</a>
+            <a href="#clinical">Red Flags</a>
+            <a href="#participate" class="nav-cta">Case Survey</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="pill">
+            <span class="pulse-dot"></span>
+            Hawler Medical University • College of General Medicine
+        </div>
+        <h1>Advancing <span>Clinical Awareness</span> & Evidence-Based Care</h1>
+        <p>A modern academic initiative designed to bridge clinical research with patient education, early screening, and preventive medicine.</p>
+        <div class="hero-buttons">
+            <a href="#pillars" class="btn-primary">Explore Research</a>
+            <a href="#participate" class="btn-secondary">Join Case Survey</a>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar reveal">
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>Evidence-Based Guidelines</p>
+        </div>
+        <div class="stat-item">
+            <h3>HMU</h3>
+            <p>College of General Medicine</p>
+        </div>
+        <div class="stat-item">
+            <h3>6th Stage</h3>
+            <p>Clinical Research & Practice</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Core Pillars -->
+        <div class="section-header reveal" id="pillars">
+            <span class="section-tag">Academic Overview</span>
+            <h2>Core Clinical Pillars</h2>
+            <p>Structured medical insights tailored for clinical presentation and community health education.</p>
+        </div>
+
+        <div class="grid reveal">
+            <div class="card">
+                <div class="icon-box">🩺</div>
+                <h3>Pathophysiology</h3>
+                <p>Comprehensive breakdown of disease mechanisms, underlying etiology, and systemic physiological responses.</p>
+            </div>
+            <div class="card">
+                <div class="icon-box">🔬</div>
+                <h3>Diagnostic Workup</h3>
+                <p>Key clinical examinations, gold-standard laboratory biomarkers, and structured early screening protocols.</p>
+            </div>
+            <div class="card">
+                <div class="icon-box">🛡️</div>
+                <h3>Preventive Strategy</h3>
+                <p>Actionable clinical interventions and targeted lifestyle modifications aimed at minimizing long-term morbidity.</p>
+            </div>
+        </div>
+
+        <!-- Interactive Clinical Framework -->
+        <div class="interactive-module reveal" id="framework">
+            <div class="section-header" style="margin-bottom: 28px; text-align: left;">
+                <span class="section-tag">Interactive Clinical Approach</span>
+                <h2 style="font-size: 1.75rem;">Structured Patient Evaluation</h2>
+            </div>
+
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="openTab(event, 'history')">1. History & Presentation</button>
+                <button class="tab-btn" onclick="openTab(event, 'workup')">2. Investigations & Labs</button>
+                <button class="tab-btn" onclick="openTab(event, 'management')">3. Clinical Management</button>
+            </div>
+
+            <div id="history" class="tab-content active">
+                <h4>Focused Clinical History</h4>
+                <p>Evaluating onset, duration, risk factors, and family history to establish an accurate differential diagnosis early in the clinical encounter.</p>
+                <div class="badge-list">
+                    <span class="med-badge">Symptom Timeline</span>
+                    <span class="med-badge">Risk Stratification</span>
+                    <span class="med-badge">Systemic Review</span>
+                </div>
+            </div>
+
+            <div id="workup" class="tab-content">
+                <h4>Targeted Diagnostic Investigations</h4>
+                <p>Selecting high-yield laboratory panels and imaging modalities to confirm clinical suspicion while optimizing patient care.</p>
+                <div class="badge-list">
+                    <span class="med-badge">Baseline Panels</span>
+                    <span class="med-badge">Specific Biomarkers</span>
+                    <span class="med-badge">Diagnostic Imaging</span>
+                </div>
+            </div>
+
+            <div id="management" class="tab-content">
+                <h4>Evidence-Based Care Plan</h4>
+                <p>Integrating pharmacological therapy, patient counseling, and scheduled follow-up milestones for sustainable clinical outcomes.</p>
+                <div class="badge-list">
+                    <span class="med-badge">First-Line Therapy</span>
+                    <span class="med-badge">Patient Education</span>
+                    <span class="med-badge">Follow-Up Protocol</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dark Clinical Highlight Panel -->
+        <div class="protocol-panel reveal" id="clinical">
+            <div>
+                <h3>Clinical Red Flags & Early Evaluation</h3>
+                <p>Early recognition of subtle clinical indicators significantly improves patient prognosis and prevents acute complications.</p>
+                <a href="#participate" class="btn-primary" style="display: inline-block;">Submit Case Data</a>
+            </div>
+            <ul class="checklist">
+                <li><strong>Vital Signs:</strong> Persistent tachycardia or unexplained blood pressure fluctuations.</li>
+                <li><strong>Systemic Signs:</strong> Chronic fatigue, unintended weight loss, or recurrent fever.</li>
+                <li><strong>Screening:</strong> Routine clinical follow-up for high-risk demographic groups.</li>
+            </ul>
+        </div>
+
+        <!-- Research Survey Form -->
+        <div class="form-wrapper reveal" id="participate">
+            <div class="section-header" style="margin-bottom: 28px;">
+                <span class="section-tag">Data Collection</span>
+                <h2 style="font-size: 1.7rem;">Clinical Survey & Feedback</h2>
+                <p>Contribute anonymously to our academic data collection.</p>
+            </div>
+            <form id="surveyForm" onsubmit="handleSurvey(event)">
+                <div class="form-group">
+                    <label>Participant Role</label>
+                    <select required>
+                        <option value="">Select your category...</option>
+                        <option>Medical Student (HMU)</option>
+                        <option>Healthcare Professional</option>
+                        <option>Community Participant</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" min="16" max="100" placeholder="e.g., 23" required>
+                </div>
+                <div class="form-group">
+                    <label>Clinical Observations or Questions</label>
+                    <textarea rows="4" placeholder="Enter your clinical notes or questions here..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Response</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span>✅ Thank you! Your clinical survey response has been recorded.</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Hawler Medical University (HMU)</strong> • College of General Medicine • Academic Project 2026</p>
+    </footer>
+
+    <script>
+        // Interactive Clinical Tabs
+        function openTab(evt, tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Smooth Form Submission with Toast
+        function handleSurvey(e) {
+            e.preventDefault();
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            e.target.reset();
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3800);
+        }
+
+        // Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
